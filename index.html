@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍬 VIO Med Spa — Franchise Investment Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #FFB6C1;
+      --mint: #B5EAD7;
+      --lavender: #C3B1E1;
+      --peach: #FFDAB9;
+      --sky: #AEC6CF;
+      --candy-red: #E8324A;
+      --candy-white: #FFFFFF;
+      --dark: #2D2D2D;
+      --swamp: #8B6914;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #FFF9FE;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* Floating candy emojis */
+    .candy-float {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 12s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFB6C1 0%, #C3B1E1 40%, #AEC6CF 100%);
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      color: #fff;
+      text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+    }
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .score-badge {
+      display: inline-block;
+      background: #fff;
+      border-radius: 50px;
+      padding: 12px 30px;
+      margin-top: 20px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      color: #E8324A;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Candy stripe divider */
+    .stripe-divider {
+      height: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        #E8324A 0px, #E8324A 20px,
+        #fff    20px, #fff    40px,
+        #4FC3F7 40px, #4FC3F7 60px,
+        #fff    60px, #fff    80px
+      );
+      background-size: 80px 16px;
+      animation: slideStripe 4s linear infinite;
+    }
+    @keyframes slideStripe {
+      from { background-position: 0 0; }
+      to   { background-position: 80px 0; }
+    }
+
+    /* Main container */
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+
+    /* Section cards */
+    .section-card {
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+      position: relative;
+      z-index: 1;
+    }
+    .section-header {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 4px;
+    }
+
+    /* Color schemes per section */
+    .card-pink    { background: var(--pink); }
+    .card-mint    { background: var(--mint); }
+    .card-lavender{ background: var(--lavender); }
+    .card-peach   { background: var(--peach); }
+    .card-sky     { background: var(--sky); }
+    .card-swamp   { background: #2D2D2D; color: #FFE57A; }
+    .card-swamp .section-header { color: #FFD54F; }
+    .card-swamp p, .card-swamp li, .card-swamp td, .card-swamp th { color: #FFF8E1; }
+    .card-swamp .section-label { color: #FFB300; opacity: 1; }
+    .card-swamp a { color: #FFD54F; }
+    .card-gold    { background: linear-gradient(135deg, #FFD700, #FFA500); }
+
+    /* Verdict card */
+    .verdict-invest { background: linear-gradient(135deg, #43A047, #66BB6A); color: #fff; }
+    .verdict-pass   { background: linear-gradient(135deg, #E53935, #EF5350); color: #fff; }
+    .verdict-info   { background: linear-gradient(135deg, #F9A825, #FFD54F); color: #333; }
+
+    /* Pros / Cons */
+    .pro-con-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+    @media (max-width: 600px) { .pro-con-grid { grid-template-columns: 1fr; } }
+
+    .pro-box, .con-box {
+      background: rgba(255,255,255,0.5);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+    .pro-box h4 { color: #2E7D32; font-size: 1rem; margin-bottom: 8px; }
+    .con-box h4 { color: #C62828; font-size: 1rem; margin-bottom: 8px; }
+    .pro-box li, .con-box li { margin-left: 18px; margin-bottom: 6px; line-height: 1.5; }
+
+    /* Progress bars */
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;
+    }
+    .progress-track {
+      background: rgba(255,255,255,0.4);
+      border-radius: 50px;
+      height: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #E8324A, #FF8C00, #FFD700);
+      transition: width 1.2s ease;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    th {
+      background: rgba(255,255,255,0.4);
+      font-weight: 800;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.25); }
+
+    /* Risk items */
+    .risk-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .risk-dot { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .risk-title { font-weight: 800; font-size: 1rem; }
+    .risk-desc { font-size: 0.9rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Opportunity bullets */
+    .opp-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 12px; line-height: 1.6;
+    }
+    .opp-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+    /* Verdict big box */
+    .verdict-box {
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .verdict-emoji { font-size: 4rem; }
+    .verdict-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.4rem;
+      margin: 10px 0;
+    }
+    .verdict-confidence {
+      font-size: 1.1rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    /* Steps list */
+    .steps-list { counter-reset: step; list-style: none; }
+    .steps-list li {
+      counter-increment: step;
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .steps-list li::before {
+      content: counter(step);
+      background: var(--candy-red);
+      color: #fff;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Stat boxes */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.5);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: var(--candy-red);
+    }
+    .stat-label { font-size: 0.8rem; font-weight: 700; opacity: 0.75; margin-top: 4px; }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 3px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .section-card { padding: 24px 18px; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating candy -->
+<div class="candy-float" style="left:5%;  animation-delay:0s;   animation-duration:14s;">🍬</div>
+<div class="candy-float" style="left:18%; animation-delay:3s;   animation-duration:11s;">🍭</div>
+<div class="candy-float" style="left:35%; animation-delay:6s;   animation-duration:16s;">🍰</div>
+<div class="candy-float" style="left:52%; animation-delay:1s;   animation-duration:13s;">🌈</div>
+<div class="candy-float" style="left:70%; animation-delay:8s;   animation-duration:15s;">🍬</div>
+<div class="candy-float" style="left:85%; animation-delay:4s;   animation-duration:12s;">🍭</div>
+<div class="candy-float" style="left:92%; animation-delay:10s;  animation-duration:17s;">🎪</div>
+
+<!-- Hero -->
+<div class="hero">
+  <p class="subtitle">🍬 CANDY LAND FRANCHISE INTELLIGENCE REPORT 🍬</p>
+  <h1>VIO Med Spa</h1>
+  <p class="subtitle">A Franchise Investment Analysis for JC</p>
+  <div class="score-badge">Overall Score: 6.5 / 10 🏰</div>
+  <br/>
+  <span class="tag" style="background:rgba(255,255,255,0.3);color:#fff;font-size:0.9rem;">March 2026 · Cleveland, OH Lens</span>
+</div>
+
+<div class="stripe-divider"></div>
+
+<div class="container">
+
+  <!-- SECTION 1: Executive Summary -->
+  <div class="section-card card-pink">
+    <div class="section-label">Section 1</div>
+    <div class="section-header">🏰 The Candy Castle — Executive Summary</div>
+    
+    <p style="font-size:1.05rem; line-height:1.8; margin-bottom:20px;">
+      VIO Med Spa is the <strong>#1 ranked med spa franchise</strong> (Entrepreneur, 2024 & 2025) operating in one of the fastest-growing sectors in consumer health — a $21B industry tracking toward $78B+ by 2033. The unit economics require serious capital ($794K–$1.23M all-in), and without publicly disclosed Item 19 average unit volumes, profitability timelines are difficult to verify independently. For JC, this is a <strong>promising opportunity that warrants deeper due diligence</strong>, particularly validating operator-light feasibility alongside Candosa.
+    </p>
+
+    <div class="pro-con-grid">
+      <div class="pro-box">
+        <h4>✅ Top 3 Pros</h4>
+        <ul>
+          <li><strong>#1 ranked brand</strong> — Entrepreneur's top med spa franchise 2024 & 2025, powerful brand tailwind</li>
+          <li><strong>Recession-resistant sector</strong> — aesthetic treatments have shown 13–16% CAGR and held through downturns</li>
+          <li><strong>Membership model</strong> — recurring revenue base reduces volatility, creates predictable cash flow</li>
+        </ul>
+      </div>
+      <div class="con-box">
+        <h4>❌ Top 3 Cons</h4>
+        <ul>
+          <li><strong>Heavy capital outlay</strong> — $794K–$1.23M all-in is a serious first-check for a non-core business</li>
+          <li><strong>Opaque unit economics</strong> — Item 19 not fully public; hard to model true ROI without FDD review</li>
+          <li><strong>Cleveland risk</strong> — secondary Midwest market with lower density of affluent consumers vs. sunbelt cities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="progress-label"><span>Confidence in opportunity</span><span>65%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:65%;"></div></div>
+      <div class="progress-label"><span>Market growth strength</span><span>92%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:92%;background:linear-gradient(90deg,#43A047,#66BB6A);"></div></div>
+      <div class="progress-label"><span>Cleveland market fit</span><span>52%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:52%;background:linear-gradient(90deg,#F9A825,#FFD54F);"></div></div>
+      <div class="progress-label"><span>Operator-light viability</span><span>45%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:45%;background:linear-gradient(90deg,#E53935,#EF5350);"></div></div>
+    </div>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 2: What Is VIO -->
+  <div class="section-card card-mint">
+    <div class="section-label">Section 2</div>
+    <div class="section-header">🍬 The Gumdrop Mountains — What Is VIO Med Spa?</div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-number">100+</div><div class="stat-label">Locations (open + in development)</div></div>
+      <div class="stat-box"><div class="stat-number">#1</div><div class="stat-label">Entrepreneur Ranked Med Spa Franchise 2024 & 2025</div></div>
+      <div class="stat-box"><div class="stat-number">2015</div><div class="stat-label">Founded</div></div>
+      <div class="stat-box"><div class="stat-number">Multi-unit</div><div class="stat-label">Franchise Model (scalable)</div></div>
+    </div>
+
+    <p style="margin-top:20px; line-height:1.8;">
+      VIO Med Spa (Vitality, Integrity, Outcomes) is a membership-based medical spa franchise founded in 2015 and headquartered in Charlotte, NC. It offers a full suite of non-surgical aesthetic services in an upscale, approachable environment. Unlike luxury hotel spas, VIO targets the <strong>everyday wellness consumer</strong> — particularly women 28–55 and a growing male demographic — with a subscription model that keeps customers returning monthly.
+    </p>
+
+    <h4 style="margin-top:20px; margin-bottom:10px; font-size:1.05rem;">🎯 Services Offered</h4>
+    <div>
+      <span class="tag">💉 Botox & Fillers</span>
+      <span class="tag">✨ Laser Hair Removal</span>
+      <span class="tag">🌟 Skin Rejuvenation</span>
+      <span class="tag">💪 Body Contouring</span>
+      <span class="tag">🧴 Chemical Peels</span>
+      <span class="tag">🔬 RF Microneedling</span>
+      <span class="tag">☀️ Hydrafacials</span>
+      <span class="tag">💆 IV Therapy</span>
+      <span class="tag">🎯 PDO Thread Lifts</span>
+      <span class="tag">💊 Wellness Services</span>
+    </div>
+
+    <h4 style="margin-top:20px; margin-bottom:10px; font-size:1.05rem;">🏆 Key Differentiators</h4>
+    <ul style="line-height:2; margin-left:20px;">
+      <li><strong>Membership model</strong> — recurring revenue, monthly subscription bundles</li>
+      <li><strong>Open to non-medical owners</strong> — via medical director partnership (critical for JC)</li>
+      <li><strong>Full technology stack</strong> — custom app, CRM, booking, and client engagement platform</li>
+      <li><strong>Multi-unit first</strong> — model built for portfolio investors, not single-unit operators</li>
+      <li><strong>National brand momentum</strong> — #1 ranked 2 consecutive years, strong PR machine</li>
+    </ul>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 3: The Numbers -->
+  <div class="section-card card-lavender">
+    <div class="section-label">Section 3</div>
+    <div class="section-header">🍭 The Peppermint Forest — The Numbers</div>
+
+    <table>
+      <tr>
+        <th>Cost Item</th>
+        <th>Low Estimate</th>
+        <th>High Estimate</th>
+        <th>Notes</th>
+      </tr>
+      <tr><td><strong>Initial Franchise Fee</strong></td><td>$50,000</td><td>$50,000</td><td>Fixed; per unit</td></tr>
+      <tr><td><strong>Leasehold Improvements / Build-Out</strong></td><td>$350,000</td><td>$600,000</td><td>Location-dependent</td></tr>
+      <tr><td><strong>Equipment & Technology</strong></td><td>$180,000</td><td>$280,000</td><td>Aesthetic devices, tech stack</td></tr>
+      <tr><td><strong>Working Capital (first 3 mo.)</strong></td><td>$100,000</td><td>$200,000</td><td>Pre-profitability runway</td></tr>
+      <tr><td><strong>Misc. Pre-Opening Costs</strong></td><td>$114,000</td><td>$152,000</td><td>Training, marketing, legal, deposits</td></tr>
+      <tr><td><strong>TOTAL INVESTMENT</strong></td><td><strong>$794,000</strong></td><td><strong>$1,232,000</strong></td><td>Per FDD Item 7</td></tr>
+      <tr><td><strong>Royalty Fee</strong></td><td colspan="2">6% of gross sales</td><td>Ongoing, monthly</td></tr>
+      <tr><td><strong>Brand Development Fund</strong></td><td colspan="2">1.5–2% of gross sales</td><td>National marketing</td></tr>
+      <tr><td><strong>Liquid Capital Required</strong></td><td>$200,000</td><td>$250,000</td><td>Minimum to qualify</td></tr>
+      <tr><td><strong>Net Worth Required</strong></td><td colspan="2">~$500,000+</td><td>Estimated qualifier</td></tr>
+    </table>
+
+    <div style="margin-top:24px; background:rgba(255,255,255,0.4); border-radius:16px; padding:20px;">
+      <h4 style="margin-bottom:12px;">📊 Unit Economics Model (Estimated)</h4>
+      <table>
+        <tr>
+          <th>Metric</th>
+          <th>Conservative</th>
+          <th>Moderate</th>
+          <th>Optimistic</th>
+        </tr>
+        <tr><td>Annual Revenue</td><td>$700K</td><td>$1.1M</td><td>$1.6M</td></tr>
+        <tr><td>Royalty + Marketing (8%)</td><td>($56K)</td><td>($88K)</td><td>($128K)</td></tr>
+        <tr><td>Rent + Labor + COGS</td><td>($490K)</td><td>($720K)</td><td>($960K)</td></tr>
+        <tr><td><strong>EBITDA</strong></td><td><strong>~$154K</strong></td><td><strong>~$292K</strong></td><td><strong>~$512K</strong></td></tr>
+        <tr><td>EBITDA Margin</td><td>~22%</td><td>~27%</td><td>~32%</td></tr>
+        <tr><td><strong>Break-Even Timeline</strong></td><td>5–6 yrs</td><td>3–4 yrs</td><td>2–3 yrs</td></tr>
+      </table>
+      <p style="font-size:0.8rem; margin-top:10px; opacity:0.7;">⚠️ Note: Item 19 earnings data not publicly disclosed. These estimates are based on industry benchmarks and comparable franchise models. Request FDD directly for actual performance data.</p>
+    </div>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 4: Industry -->
+  <div class="section-card card-peach">
+    <div class="section-label">Section 4</div>
+    <div class="section-header">🌈 Lollipop Woods — The Industry</div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-number">$21B</div><div class="stat-label">US Med Spa Market Size (2024)</div></div>
+      <div class="stat-box"><div class="stat-number">15.8%</div><div class="stat-label">Annual Growth Rate (CAGR)</div></div>
+      <div class="stat-box"><div class="stat-number">$78B</div><div class="stat-label">Projected Market Size by 2033</div></div>
+      <div class="stat-box"><div class="stat-number">8,800+</div><div class="stat-label">Med Spas in the US (2024)</div></div>
+    </div>
+
+    <h4 style="margin-top:24px; margin-bottom:12px;">🔥 Key Industry Trends</h4>
+    <ul style="line-height:2; margin-left:20px;">
+      <li><strong>GLP-1/Ozempic Tailwind:</strong> Patients losing weight via semaglutide are flooding med spas for body contouring, skin tightening, and "Ozempic face" reversal treatments — an entirely new demand category</li>
+      <li><strong>Botox Commoditization:</strong> Injectables have gone mainstream; younger demographics starting in their late 20s, driving volume & repeat visits</li>
+      <li><strong>Membership Models Win:</strong> SaaS-style monthly subscriptions create LTV multiples that single-visit pricing can't match — VIO is built on this</li>
+      <li><strong>Male Grooming Boom:</strong> Men now represent a fast-growing segment (20%+ of med spa clients), historically untapped</li>
+      <li><strong>Wellness Convergence:</strong> IV therapy, hormone optimization, and weight management are merging with aesthetics — expanding the TAM</li>
+    </ul>
+
+    <h4 style="margin-top:20px; margin-bottom:12px;">⚠️ Market Saturation Risk</h4>
+    <p style="line-height:1.8;">
+      The US currently has 8,800+ med spas and the number is growing rapidly. Premium suburban markets are becoming crowded. However, <strong>franchise brands with strong membership models and marketing infrastructure have a structural advantage</strong> over indie operators — brand trust and recurring revenue create a moat that single operators struggle to replicate.
+    </p>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 5: Risks (dark swamp card) -->
+  <div class="section-card card-swamp">
+    <div class="section-label" style="color:#FFB300;">Section 5</div>
+    <div class="section-header">🍂 Candy Corn Swamp — The Risks</div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🔴</div>
+      <div>
+        <div class="risk-title">Capital Intensity / Capital at Risk</div>
+        <div class="risk-desc">$794K–$1.23M is a serious bet on a non-core business for JC. If it underperforms, recovery takes years. This is not liquid capital. Severity: HIGH.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🔴</div>
+      <div>
+        <div class="risk-title">Management Bandwidth — Candosa Conflict</div>
+        <div class="risk-desc">Med spas require active local management, especially in ramp. Running this absentee without a trusted GM is a real risk. JC is building Candosa — splitting focus at this stage is dangerous. Severity: HIGH.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🟡</div>
+      <div>
+        <div class="risk-title">Cleveland Market Uncertainty</div>
+        <div class="risk-desc">Cleveland is a Midwest secondary market. Lower household income density vs. Miami, NYC, or Dallas. Affluent pockets exist (Beachwood, Westlake, Solon) but the total addressable membership pool is smaller. Severity: MEDIUM.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🟡</div>
+      <div>
+        <div class="risk-title">Opaque Unit Economics</div>
+        <div class="risk-desc">Item 19 of VIO's FDD is not fully publicly disclosed. Without validated AUV data from franchisees, ROI projections are estimates. Do NOT invest without reviewing the full FDD and speaking to existing franchisees. Severity: MEDIUM.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🟡</div>
+      <div>
+        <div class="risk-title">Medical Director Dependency</div>
+        <div class="risk-desc">As a non-medical owner, JC would need to hire and retain a medical director. High-quality MDs are expensive and hard to keep. If your MD leaves, operations can be disrupted or legally suspended. Severity: MEDIUM.</div>
+      </div>
+    </div>
+
+    <div class="risk-item">
+      <div class="risk-dot">🟢</div>
+      <div>
+        <div class="risk-title">Regulatory / Compliance Risk</div>
+        <div class="risk-desc">Med spas operate in a regulated space (medical oversight, scope-of-practice laws vary by state). Ohio has specific requirements. VIO provides compliance support, but the risk exists. Severity: LOW-MEDIUM (mitigated by franchise systems).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 6: Opportunity -->
+  <div class="section-card card-sky">
+    <div class="section-label">Section 6</div>
+    <div class="section-header">🌈 Rainbow Trail — The Opportunity</div>
+
+    <div class="opp-item">
+      <div class="opp-icon">🚀</div>
+      <div><strong>Industry velocity:</strong> A 15.8% CAGR market growing from $21B to $78B over 9 years is rare. You're early in a category that's still going mainstream — most Americans have never been to a med spa.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-icon">💊</div>
+      <div><strong>Ozempic/GLP-1 tailwind is REAL:</strong> ~12M Americans are now on GLP-1 agonists. The resulting body composition changes (skin laxity, muscle loss, "Ozempic face") are driving a massive new wave of body contouring, RF skin tightening, and filler demand. Med spas are the primary beneficiary. This tailwind will sustain for 5–10 years.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-icon">💰</div>
+      <div><strong>Membership recurring revenue:</strong> A med spa with 300 active members at $150/mo = $540K/year in recurring baseline before a single walk-in. That's the SaaS model applied to aesthetics — predictable, sticky, and valuable at exit.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-icon">🏙️</div>
+      <div><strong>Cleveland is underserved:</strong> The Cleveland metro area (2.1M people) has a growing affluent suburban ring. Neighborhoods like Beachwood, Westlake, Rocky River, and Solon have high concentrations of high-income women aged 30–55 — the core VIO demographic. Competition exists but no dominant franchise brand has planted a flag at scale.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-icon">🏆</div>
+      <div><strong>Exit multiple opportunity:</strong> Well-run med spas trade at 3–5x EBITDA. A location generating $300K EBITDA could exit at $900K–$1.5M — representing a full return of initial investment PLUS profit from operations. Multi-unit portfolio compounds this dramatically.</div>
+    </div>
+    <div class="opp-item">
+      <div class="opp-icon">👨</div>
+      <div><strong>Male market still early:</strong> Men are the fastest-growing segment in aesthetics. A VIO location that actively markets to men could capture a largely untapped segment in a conservative Midwest market.</div>
+    </div>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 7: Competitive Analysis -->
+  <div class="section-card card-pink">
+    <div class="section-label">Section 7</div>
+    <div class="section-header">🍯 The Molasses Swamp — Competitive Analysis</div>
+
+    <table>
+      <tr>
+        <th>Brand</th>
+        <th>Total Investment</th>
+        <th>Royalty</th>
+        <th>Locations</th>
+        <th>Model</th>
+        <th>Verdict for JC</th>
+      </tr>
+      <tr>
+        <td><strong>🏆 VIO Med Spa</strong></td>
+        <td>$794K–$1.23M</td>
+        <td>6%</td>
+        <td>100+ (franchise)</td>
+        <td>Full-service med spa, membership, multi-unit friendly, non-MD owner OK</td>
+        <td>⭐ Top contender — biggest brand, best franchise support</td>
+      </tr>
+      <tr>
+        <td><strong>LaserAway</strong></td>
+        <td>N/A — not a franchise</td>
+        <td>N/A</td>
+        <td>~150 corporate</td>
+        <td>Corporate-owned, laser/injectable focus</td>
+        <td>❌ Not available for franchise investment</td>
+      </tr>
+      <tr>
+        <td><strong>Ideal Image</strong></td>
+        <td>N/A — private equity owned</td>
+        <td>N/A</td>
+        <td>~150 corporate</td>
+        <td>Corporate model, laser hair removal focus</td>
+        <td>❌ Not a franchise opportunity</td>
+      </tr>
+      <tr>
+        <td><strong>Restore Hyper Wellness</strong></td>
+        <td>$500K–$900K</td>
+        <td>7%</td>
+        <td>100+ (franchise)</td>
+        <td>Wellness/recovery focus (IV, cryotherapy, compression)</td>
+        <td>🟡 Narrower service menu, less aesthetic focus</td>
+      </tr>
+      <tr>
+        <td><strong>Hand & Stone</strong></td>
+        <td>$525K–$800K</td>
+        <td>5–6%</td>
+        <td>550+ (franchise)</td>
+        <td>Massage + facial, lighter medical component</td>
+        <td>🟡 Less med spa, more wellness; lower ceiling on services</td>
+      </tr>
+      <tr>
+        <td><strong>Radiance Medspa</strong></td>
+        <td>$269K–$533K</td>
+        <td>4%</td>
+        <td>~30 (franchise)</td>
+        <td>Full-service med spa, lower cost of entry</td>
+        <td>🟡 Smaller brand, less proven national system</td>
+      </tr>
+      <tr>
+        <td><strong>dermani Medspa</strong></td>
+        <td>$400K–$700K</td>
+        <td>6%</td>
+        <td>~50 (franchise)</td>
+        <td>Membership-based, laser + injectables</td>
+        <td>🟡 Worth comparing — lower entry cost, similar model</td>
+      </tr>
+    </table>
+
+    <p style="margin-top:14px; font-size:0.9rem; opacity:0.75;">
+      📌 <strong>Key insight:</strong> LaserAway and Ideal Image are the dominant brands by consumer awareness but neither is available as a franchise. In the franchisable med spa space, <strong>VIO is the clear #1 by brand ranking</strong>. The main alternatives worth comparing are Restore (wellness angle) and dermani (lower capital, similar model).
+    </p>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 8: Operator Requirements -->
+  <div class="section-card card-mint">
+    <div class="section-label">Section 8</div>
+    <div class="section-header">🏡 Grandma Nut's House — Operator Requirements</div>
+
+    <div class="stat-grid" style="margin-bottom:20px;">
+      <div class="stat-box"><div class="stat-number">👨‍💼</div><div class="stat-label">Owner Type: Non-medical owners OK</div></div>
+      <div class="stat-box"><div class="stat-number">👩‍⚕️</div><div class="stat-label">Medical Director: Required (contracted)</div></div>
+      <div class="stat-box"><div class="stat-number">8–12</div><div class="stat-label">Staff per location (typical)</div></div>
+      <div class="stat-box"><div class="stat-number">40–60</div><div class="stat-label">Owner hrs/week (ramp-up phase)</div></div>
+    </div>
+
+    <h4 style="margin-bottom:10px;">📋 Staff Requirements</h4>
+    <ul style="line-height:2; margin-left:20px; margin-bottom:16px;">
+      <li>Medical Director (MD or DO) — required by Ohio law; can be part-time contracted</li>
+      <li>Nurse Practitioner(s) or RN(s) — for injectables and medical procedures</li>
+      <li>Licensed Aestheticians — laser, facials, skincare</li>
+      <li>Front Desk / Client Experience team — booking, membership sales, upsells</li>
+      <li>Spa Manager (can be the GM who reduces owner time)</li>
+    </ul>
+
+    <h4 style="margin-bottom:10px;">⏱️ Owner Time Commitment (Realistic)</h4>
+    <ul style="line-height:2; margin-left:20px; margin-bottom:16px;">
+      <li><strong>Year 1 (ramp):</strong> 40–60 hrs/week if owner-operated; heavy involvement in hiring, culture, systems</li>
+      <li><strong>Year 2+ (stabilized):</strong> 10–20 hrs/week with a strong GM in place</li>
+      <li><strong>Multi-unit portfolio:</strong> 20–30 hrs/week across 3+ units with GM layer</li>
+    </ul>
+
+    <div style="background:rgba(255,160,0,0.15); border-left:4px solid #F9A825; border-radius:12px; padding:16px; margin-top:16px;">
+      <h4 style="color:#E65100; margin-bottom:8px;">⚠️ Compatibility Check: VIO + Candosa</h4>
+      <p style="line-height:1.8;">
+        Running a med spa franchise alongside Candosa in Year 1 is a <strong>significant risk</strong>. Med spas are operationally intensive at launch — hiring medical staff, building membership base, navigating compliance, marketing locally. JC would need to <strong>hire an experienced Med Spa GM immediately</strong> and treat this as a passive investment from day one. This is achievable but requires that the right GM is in place BEFORE opening. Without that person, this will cannibalize Candosa focus.
+      </p>
+    </div>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 9: The Verdict -->
+  <div class="section-card" style="background: linear-gradient(135deg, #FFF9C4, #FFFDE7); border: 3px solid #FFD700;">
+    <div class="section-label">Section 9</div>
+    <div class="section-header" style="color:#E65100;">👑 King Kandy's Castle — The Verdict</div>
+
+    <div class="verdict-box verdict-info">
+      <div class="verdict-emoji">⚠️</div>
+      <div class="verdict-text">NEEDS MORE INFO</div>
+      <div class="verdict-confidence">Confidence Level: 6.5 / 10</div>
+    </div>
+
+    <p style="line-height:1.8; font-size:1.05rem; margin-bottom:20px;">
+      The <strong>industry fundamentals are genuinely excellent</strong> — 15%+ CAGR, GLP-1 tailwind, membership model recurring revenue, and VIO is the #1 brand in the space. This is NOT a bad opportunity. However, <strong>the capital requirement is heavy, the unit economics are opaque without FDD review, and the operator requirements conflict with JC's primary mission at Candosa</strong>. This is a "yes, but verify first" situation — not a pass.
+    </p>
+
+    <h4 style="margin-bottom:12px;">✅ Required Conditions to Invest</h4>
+    <ul style="line-height:2.2; margin-left:20px; margin-bottom:20px;">
+      <li>Review full FDD including Item 19 earnings data — validate actual franchisee AUVs</li>
+      <li>Speak to 5+ existing VIO franchisees directly about profitability and time requirements</li>
+      <li>Identify and pre-commit a qualified Med Spa GM before signing any agreement</li>
+      <li>Confirm Cleveland-specific territory availability and competitive landscape</li>
+      <li>Validate that $1M+ deployment doesn't meaningfully constrain Candosa fundraising</li>
+      <li>Consider starting with dermani or Radiance for lower capital entry if VIO feels too heavy</li>
+    </ul>
+
+    <h4 style="margin-bottom:12px;">📋 If Interested — Immediate Next Steps</h4>
+    <ol style="line-height:2.2; margin-left:20px;">
+      <li>Request the 2025 FDD directly from VIO at <a href="https://viomedspafranchise.com" target="_blank">viomedspafranchise.com</a></li>
+      <li>Get on a discovery call with their franchise development team</li>
+      <li>Hire a franchise attorney to review the FDD (cost: ~$3K–$5K)</li>
+      <li>Talk to franchisees in Cleveland-like markets (Cincinnati, Pittsburgh, Columbus)</li>
+      <li>Visit 2–3 operating VIO locations as a "mystery client"</li>
+      <li>Model capital scenarios: can JC deploy $800K without impacting Candosa runway?</li>
+    </ol>
+  </div>
+
+  <div class="stripe-divider"></div>
+
+  <!-- SECTION 10: Sources & Next Steps -->
+  <div class="section-card card-lavender">
+    <div class="section-label">Section 10</div>
+    <div class="section-header">🍬 The Candy Trail — Sources & Next Steps</div>
+
+    <h4 style="margin-bottom:12px;">🔗 Key Links</h4>
+    <ul style="line-height:2.2; margin-left:20px; margin-bottom:20px;">
+      <li><a href="https://viomedspafranchise.com" target="_blank"><strong>VIO Med Spa Franchise Official Site</strong></a> — Request FDD, schedule discovery call</li>
+      <li><a href="https://sharpsheets.io/blog/vio-med-spa-franchise-costs-fees-profits/" target="_blank">SharpSheets — VIO FDD & Cost Analysis</a></li>
+      <li><a href="https://www.vettedbiz.com/franchises/vio-med-spa" target="_blank">VettedBiz — VIO Franchise Insights</a></li>
+      <li><a href="https://1851franchise.com/franchise-deep-dive-vio-med-spa-franchise-costs-fees-profit-and-data-2723625" target="_blank">1851 Franchise — VIO Deep Dive 2025</a></li>
+      <li><a href="https://www.grandviewresearch.com/industry-analysis/medical-spa-market" target="_blank">Grand View Research — Med Spa Market Report</a></li>
+      <li><a href="https://americanmedspa.org/resources/med-spa-statistics" target="_blank">American Med Spa Association — Industry Report</a></li>
+      <li><a href="https://sovdoc.com/guides/sell-med-spa-practice-in-cleveland-oh/" target="_blank">Cleveland Med Spa Market — SovDoc</a></li>
+    </ul>
+
+    <h4 style="margin-bottom:12px;">🕵️ Due Diligence Checklist</h4>
+    <ul class="steps-list" style="list-style:none;">
+      <li>Request and review the full 2025 FDD (especially Items 7, 19, 20, 21)</li>
+      <li>Call 10 existing franchisees from FDD Item 20 disclosure list</li>
+      <li>Engage a franchise attorney ($3–5K well spent)</li>
+      <li>Visit 2–3 VIO locations as a mystery customer</li>
+      <li>Validate Cleveland territory availability and map competition</li>
+      <li>Build a detailed 5-year P&L model using actual FDD Item 19 data</li>
+      <li>Confirm capital deployment won't constrain Candosa runway</li>
+      <li>Identify GM candidate before committing (non-negotiable)</li>
+    </ul>
+
+    <h4 style="margin-top:24px; margin-bottom:12px;">❓ Key Questions to Ask the Franchisor</h4>
+    <ul style="line-height:2; margin-left:20px;">
+      <li>What is the average AUV (annual unit volume) for franchisees open 2+ years?</li>
+      <li>What is the average time to break even?</li>
+      <li>How many franchisees have closed or transferred locations in the past 3 years?</li>
+      <li>Are there available territories in the Cleveland metro? Which submarkets?</li>
+      <li>What does a "typical" absentee owner setup look like — and how does it perform?</li>
+      <li>What support do you provide for GM hiring and training?</li>
+      <li>What are the Ohio-specific medical director and licensing requirements?</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="stripe-divider"></div>
+
+<footer>
+  <p>🍬 Candy Land Franchise Intelligence Report · VIO Med Spa · March 2026</p>
+  <p style="margin-top:6px;">Built by JClaw 🦊 · Data from public sources, franchise research databases, and industry reports · Not financial advice</p>
+</footer>
+
+</body>
+</html>
